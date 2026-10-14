@@ -107,6 +107,9 @@ async def research(body: ResearchRequest):
         final_state: dict = {}
 
         try:
+            # Emit immediate handshake log so HTTP headers and initial chunk flush instantly
+            yield f"data: {json.dumps({'type': 'log', 'message': f'◈ CONNECTED — Initializing research pipeline for {company}...' })}\n\n"
+
             async for state in investment_graph.astream(
                 {"companyInput": company, "streamLog": []},
                 stream_mode="values",
