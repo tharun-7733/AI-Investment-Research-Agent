@@ -7,6 +7,7 @@ import { useRouter, usePathname } from "next/navigation";
 interface NavbarProps {
   isAnalyzing: boolean;
   hasResults: boolean;
+  onDemo?: () => void;
 }
 
 const NAV_LINKS = [
@@ -16,7 +17,7 @@ const NAV_LINKS = [
   { label: "Contact", href: "#footer" },
 ];
 
-export function Navbar({ isAnalyzing, hasResults }: NavbarProps) {
+export function Navbar({ isAnalyzing, hasResults, onDemo }: NavbarProps) {
   const navRef = useRef<HTMLElement>(null);
   const router = useRouter();
   const pathname = usePathname();
@@ -142,6 +143,48 @@ export function Navbar({ isAnalyzing, hasResults }: NavbarProps) {
               </a>
             );
           })}
+
+          {/* Try Demo button */}
+          {onDemo && (
+            <button
+              id="try-demo-btn"
+              onClick={onDemo}
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 700,
+                fontSize: "11px",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: "#dac769",
+                background: "rgba(218,199,105,0.08)",
+                border: "1px solid rgba(218,199,105,0.35)",
+                borderRadius: "2px",
+                padding: "6px 14px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+                transition: "background 0.2s ease, border-color 0.2s ease",
+                whiteSpace: "nowrap",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.background = "rgba(218,199,105,0.16)";
+                (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(218,199,105,0.6)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.background = "rgba(218,199,105,0.08)";
+                (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(218,199,105,0.35)";
+              }}
+            >
+              <span
+                className="material-symbols-outlined"
+                style={{ fontSize: "14px", fontVariationSettings: "'FILL' 0" }}
+              >
+                play_circle
+              </span>
+              Try Demo
+            </button>
+          )}
         </div>
       </div>
 
